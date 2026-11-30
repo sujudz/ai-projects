@@ -2,5 +2,63 @@
   "version": 1,
   "updated": "2026-11-30",
   "note": "AI Agent 优先读本文件筛选项目；每新增一个项目请追加一条记录。",
-  "projects": []
+  "projects": [
+    {
+      "name": "work2e-nas",
+      "title": "work2e-nas · 私有云 NAS 管理系统",
+      "summary": "自托管私有云 NAS：文件管理、相册、影音库、SMB 共享、多用户权限、应用中心。Flask 3 + Vue 3（CDN 零构建），单体 Web 应用，浏览器打开即用。",
+      "type": "git",
+      "source": {
+        "repo": "https://gitee.com/suju/work2e-nas.git",
+        "clone": "git@gitee.com:suju/work2e-nas.git",
+        "branch": "master",
+        "ref": "7069f061e41ddad93aa4fa5aec6e762b181e6706",
+        "app_root": "work2e_nas"
+      },
+      "stack": {
+        "backend": ["Python", "Flask 3", "Flask-SQLAlchemy", "Flask-Login", "SQLite"],
+        "frontend": ["Vue 3", "Element Plus", "ECharts", "CDN no-build"],
+        "deploy": ["gunicorn", "systemd", "nginx"],
+        "system": ["mergerfs", "Samba", "smartctl", "mpv", "Pillow", "psutil"]
+      },
+      "requires": {
+        "os": "Linux",
+        "python": ">=3.10",
+        "docker": false,
+        "external_api_keys": false
+      },
+      "entrypoints": {
+        "wsgi": "wsgi:application",
+        "dev": "app.py",
+        "health": "/health",
+        "start_command": ".venv/bin/gunicorn -w 1 --threads 8 --worker-class gthread --bind 0.0.0.0:5000 wsgi:application"
+      },
+      "tags": ["nas", "self-hosted", "file-manager", "photo-album", "smb", "app-platform", "full-product"],
+      "docs": {
+        "readme": "projects/work2e-nas/README.md",
+        "agents": "projects/work2e-nas/AGENTS.md",
+        "upstream": {
+          "product": "docs/PRODUCT.md",
+          "features": "docs/FEATURES.md",
+          "ai_install": "docs/AI-INSTALL.md"
+        }
+      },
+      "extension_points": [
+        "app/<module>/routes.py + 在 app/__init__.py 注册蓝图",
+        "static/js/views/<Name>.js + router.js / app.js / i18n.js 注册",
+        "内置应用：static/js/apps/<slug>/ + app/<slug>_app/ + app/apps/seed.py",
+        "第三方应用：上传 zip，走 iframe 沙箱 + 12 类 API 权限矩阵"
+      ],
+      "hard_constraints": [
+        "必须单 worker（状态在进程内存）",
+        "入口是 wsgi:application",
+        ".env 放在 work2e_nas/ 目录",
+        "不要用 Docker",
+        "Python >= 3.10",
+        "前端走 unpkg CDN",
+        "存储池无冗余（mergerfs，非 RAID）"
+      ],
+      "added": "2026-11-30"
+    }
+  ]
 }

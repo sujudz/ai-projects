@@ -54,12 +54,22 @@ ai-projects/
 │   └── <project-name>/      # 单个项目
 │       ├── README.md        # 项目说明：怎么跑、怎么改
 │       ├── AGENTS.md        # 给 AI 的施工说明：边界与扩展点
-│       └── ...              # 项目源码
+│       └── ...              # 项目源码（或留空，见下方两种收录方式）
 └── docs/
     └── conventions.md       # 跨项目通用约定
 ```
 
 每个项目**自成一体**：独立依赖、独立启动方式，不做 monorepo 式的耦合。想用哪个拷哪个。
+
+### 两种收录方式
+
+| 方式 | 说明 | 适用 |
+|---|---|---|
+| **内嵌**（`source.type = inline`） | 项目源码直接放在 `projects/<name>/` 里 | 小项目、本仓库自研骨架 |
+| **外部引用**（`source.type = git`） | 只在 `projects/<name>/` 放 `README.md` + `AGENTS.md`，代码通过 `source.repo` 克隆 | 已有独立仓库的成熟项目 |
+
+外部引用必须在 `projects/index.json` 里写清 `source.repo` / `branch` / `ref`（固定到 commit），
+AI 拿到后先 clone 再读本仓库的 `AGENTS.md` 了解边界。**不要把别人的代码整份复制进来**——同步成本高、容易过期。
 
 ---
 
@@ -69,7 +79,7 @@ ai-projects/
 
 | 项目 | 技术栈 | 一句话说明 | 状态 |
 |:---|:---|:---|:---|
-| _待收录_ | — | — | — |
+| [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3（CDN 零构建）· SQLite | 自托管私有云 NAS：文件管理 / 相册 / 影音库 / SMB / 多用户权限 / 应用中心 | ✅ 已收录 |
 
 ---
 
@@ -77,9 +87,11 @@ ai-projects/
 
 1. 在 `projects/` 下建目录，目录名用小写短横线（`my-project`）
 2. 至少包含 `README.md` + `AGENTS.md`
-3. 在 `projects/index.json` 追加一条记录
+3. 在 `projects/index.json` 追加一条记录（含 `type` / `source` / `stack` / `requires` / `entrypoints`）
 4. 更新上面「项目清单」表格
 5. 提交前自查：**删掉仓库能跑起来吗？换个目录名能跑起来吗？**
+
+外部引用项目额外自查：**`source.ref` 是不是当前 HEAD？`entrypoints.start_command` 抄下来能直接跑吗？**
 
 ---
 

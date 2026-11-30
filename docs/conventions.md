@@ -21,3 +21,13 @@
 ## 文档语言
 
 中文文档 + 中文注释，代码标识符英文。
+
+## 收录方式
+
+| 方式 | `source.type` | 目录内容 |
+|---|---|---|
+| 内嵌 | `inline` | `projects/<name>/` 里放完整源码 |
+| 外部引用 | `git` | `projects/<name>/` 只放 `README.md` + `AGENTS.md`，代码在 `source.repo` |
+
+外部引用必须固定 `ref`（commit SHA），并在 `entrypoints` 里写可直接执行的 `start_command`。
+本仓库只维护「怎么跑 / 怎么改 / 边界在哪」，不复制上游代码。
