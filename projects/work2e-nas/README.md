@@ -13,7 +13,17 @@ AI 拿到它之后，不是「从零写一个 NAS」，而是「在一个跑得�
 
 ---
 
-## 一、它提供什么样的骨架
+## 一、界面预览
+
+桌面本身就是启动台，每个功能都是可拖拽、可缩放的多窗口；下面四个窗口取自真实运行环境。
+
+| 桌面：应用图标 + Dock | Markdown 写作助手（内置应用，带手机预览） |
+|---|---|
+| ![](screenshots/01-desktop.jpg) | ![](screenshots/02-markdown.jpg) |
+| **存储池与磁盘工具**：mergerfs 联合挂载、SMART、容量水位 | **任务管理器**：CPU / 内存 / 每块磁盘的 IO |
+| ![](screenshots/03-storage.jpg) | ![](screenshots/04-monitor.jpg) |
+
+## 二、它提供什么样的骨架
 
 | 你已经不用再决定的事 | 项目里的现成实现 |
 |---|---|
@@ -25,7 +35,7 @@ AI 拿到它之后，不是「从零写一个 NAS」，而是「在一个跑得�
 | 数据怎么存 | SQLAlchemy + SQLite 单文件，19 张表，首次启动自动建表 + seed |
 | 怎么部署 | gunicorn 单 worker 多线程 + systemd，无 Docker / Redis / 消息队列 |
 
-## 二、目录地图（真实路径，克隆后即如此）
+## 三、目录地图（真实路径，克隆后即如此）
 
 ```
 work2e-nas/
@@ -55,7 +65,7 @@ work2e-nas/
 └── scripts/install_samba.sh    # Samba + sudoers 白名单，幂等
 ```
 
-## 三、蓝图与路由一览
+## 四、蓝图与路由一览
 
 | 前缀 | 蓝图 | 说明 |
 |---|---|---|
@@ -77,7 +87,7 @@ work2e-nas/
 | `/apps/<slug>/` | — | 三方应用静态资源（iframe 加载） |
 | `/health` | — | 健康检查，返回 `demo_mode` 标志 |
 
-## 四、三个典型扩展点
+## 五、三个典型扩展点
 
 **1）加一个后端模块**
 在 `app/<module>/` 下建 `routes.py`（`bp = Blueprint(...)`），在 `app/__init__.py` 的蓝图注册段追加一行，
@@ -91,7 +101,7 @@ work2e-nas/
 不用改代码：打包 zip（根目录 `index.html` + 可选 `icon.png`）→ 应用中心上传 → 在权限矩阵里勾选能力。
 应用内部用 `static/js/apps/sdk.js` 的 `NAS_APP` 拿 token、调 `/api/app-call/<cat>/<act>`。
 
-## 五、快速开始
+## 六、快速开始
 
 ```bash
 git clone https://gitee.com/suju/work2e-nas.git
@@ -106,7 +116,7 @@ curl -fsS http://127.0.0.1:5000/health
 生产：`gunicorn -w 1 --threads 8 --worker-class gthread --bind 0.0.0.0:5000 wsgi:application` + systemd。
 完整步骤（系统依赖、sudoers、Samba、mergerfs、反代、验收清单、故障速查）见上游 `docs/AI-INSTALL.md`。
 
-## 六、必须知道的硬约束
+## 七、必须知道的硬约束
 
 | 约束 | 原因 |
 |---|---|
@@ -119,7 +129,7 @@ curl -fsS http://127.0.0.1:5000/health
 | **存储池无冗余** | mergerfs 联合挂载，不是 RAID；RAID 字段只是预留 |
 | **格式化 = `mkfs.ext4 -F`** | 不可逆，任何自动化流程都必须先要用户确认 |
 
-## 七、已知边界
+## 八、已知边界
 
 - 分享链接公开浏览页未实现：后端 `/api/shares/<token>` 可用，前端缺 `/share/:token` 路由
 - 视频转码未实现，依赖浏览器原生解码
@@ -127,7 +137,7 @@ curl -fsS http://127.0.0.1:5000/health
 - 单机单进程，不能横向扩容
 - `deploy/deploy.sh` 是原作者发到自己服务器的，写死了目标主机，给别人装**不要用**
 
-## 八、文档索引
+## 九、文档索引
 
 | 文档 | 位置 |
 |---|---|
