@@ -41,21 +41,10 @@ ai-projects/
 │   └── <project-name>/
 │       ├── README.md        # how to run, how to extend
 │       ├── AGENTS.md        # boundaries and extension points for AI
-│       └── ...              # source (inline projects only)
-└── docs/
-    └── conventions.md       # shared conventions
+│       └── ...              # source, or a pointer to it
 ```
 
-### Two inclusion modes
-
-| Mode | Description | Fits |
-|---|---|---|
-| **Inline** (`source.type = inline`) | Source lives in `projects/<name>/` | Small projects, in-house skeletons |
-| **External ref** (`source.type = git`) | Only `README.md` + `AGENTS.md` in `projects/<name>/`; code cloned from `source.repo` | Mature projects with their own repo |
-
-External refs must record `source.repo` / `branch` / `ref` (pinned to a commit) in `projects/index.json`.
-AI clones the repo, then reads this collection's `AGENTS.md` for boundaries.
-**Do not vendor other people's code wholesale** — sync cost is high and it goes stale.
+Each project is **self-contained**: its own dependencies, its own start command, no monorepo coupling. Copy the one you need.
 
 ---
 
@@ -64,27 +53,6 @@ AI clones the repo, then reads this collection's `AGENTS.md` for boundaries.
 | Project | Stack | One-liner | Status |
 |:---|:---|:---|:---|
 | [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3 (CDN, no build) · SQLite | Self-hosted private-cloud NAS: files / photos / media library / SMB / multi-user roles / app center | ✅ included |
-
----
-
-## Adding a project
-
-1. Create `projects/<name>/` (lowercase kebab-case)
-2. Include at least `README.md` + `AGENTS.md`
-3. Append a record to `projects/index.json` (`type` / `source` / `stack` / `requires` / `entrypoints`)
-4. Update the table above
-5. Self-check: **does it run after deleting the repo? does it run after renaming the directory?**
-
-For external refs, also check: **is `source.ref` the current HEAD? does `entrypoints.start_command` run verbatim?**
-
----
-
-## Conventions
-
-- Chinese docs and comments by default; identifiers in English
-- Config always `.env.example` → copy to `.env`; never hardcode
-- Sample data in `seed/` or `fixtures/`, not inside business code
-- Never commit `.env`, database files, `node_modules`, `vendor`, or build artifacts
 
 ---
 
