@@ -22,16 +22,68 @@ So every project here is a **complete, working skeleton**: groundwork already do
 
 ---
 
-## How to use (for AI agents)
+## How to use
+
+The core idea: **paste this repo's link (or the link of the one project you picked) into your AI, then say what you want to build.**
+
+Entry points differ by agent type.
+
+### Terminal agents (Claude Code / Codex CLI / Gemini CLI / Cline / Aider)
+
+These work inside a local directory — clone first, then talk:
+
+```bash
+git clone https://gitee.com/suju/ai-projects.git
+cd ai-projects/projects/work2e-nas
+claude      # or codex / gemini / aider
+```
+
+Then just state the requirement:
+
+> This is a NAS admin skeleton. I want to add a recycle bin — deleted files go there and auto-purge after 30 days. Read README.md and AGENTS.md first, then tell me which files you plan to change. Don't write code yet.
+
+### Editor agents (Cursor / Windsurf / Trae)
+
+In Cursor, `File → Open Folder` on the cloned `projects/work2e-nas`, then `Cmd/Ctrl + L` to open the chat and describe the task. `@Codebase` makes it scan the whole project first.
+
+**Or simpler** — paste the link straight into the chat:
+
+> https://gitee.com/suju/ai-projects/tree/master/projects/work2e-nas
+> Look at this project. I want photo albums to support video thumbnails.
+
+### Web agents (ChatGPT / Claude / Kimi / Doubao)
+
+These can read pages directly — paste the **project directory** link:
+
+> https://gitee.com/suju/ai-projects/tree/master/projects/work2e-nas
+> This is my starter skeleton. Help me build a custom notification module on top of it.
+
+⚠️ Gitee browsing can be flaky for them. If it can't load, paste the contents of `README.md` and `AGENTS.md` directly — that works just as well.
+
+### Prompts you can copy
 
 ```
-1. Read projects/index.json, filter by stack / scenario
-2. Enter projects/<name>/, read README.md then AGENTS.md
-3. Extend the existing structure — do not redesign the layout
-4. When adding deps / tables / routes, follow the project's existing patterns
+[Look before you touch]
+Here is <project link>. Read README.md and AGENTS.md first, then tell me
+in three sentences what this project does and which files must not change.
+Then wait for my next instruction.
+
+[Add a feature to the skeleton]
+Here is <project link>. I want to add <feature>. Tell me which files you
+plan to change and why. Wait for my confirmation before writing code.
+
+[Not sure which project to use]
+Here is <repo link>. I want to build <need>. Read projects/index.json and
+tell me which project is the best starting point, and why.
 ```
 
-**For humans**: clone the whole repo, or copy just the project directory you need and rename it.
+### Why "read README.md and AGENTS.md first" matters
+
+`AGENTS.md` states what may change, what must not, and where the extension points are. Skip it and the AI will happily modify things it shouldn't — like turning a single-worker app into multi-process and breaking it.
+
+### For humans
+
+Skip the agent entirely: `git clone` the repo, or copy just the one project directory you need and rename it. That's your new project's starting point.
 
 ---
 
