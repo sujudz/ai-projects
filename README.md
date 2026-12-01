@@ -24,68 +24,16 @@
 
 ## 怎么用
 
-核心就一句话：**把这个仓库的链接（或者你挑中的那个项目目录链接）丢给 AI，再说清楚你要做什么。**
+把**项目目录的链接**丢给 AI，再说一句你要做什么。
 
-不同 Agent 的入口不一样，下面按常见场景分开说。
-
-### 终端型 Agent（Claude Code / Codex CLI / Gemini CLI / Cline / Aider）
-
-它们直接在本地目录里干活，先 clone 再对话：
-
-```bash
-git clone https://gitee.com/suju/ai-projects.git
-cd ai-projects/projects/work2e-nas
-claude      # 或 codex / gemini / aider
-```
-
-进进去之后第一句直接说需求，比如：
-
-> 这是一个 NAS 管理系统的骨架。我要在现有基础上加一个「回收站」，文件删除后先进回收站，30 天后自动清理。先读 README.md 和 AGENTS.md，告诉我你打算改哪些文件，别动手。
-
-### 编辑器型 Agent（Cursor / Windsurf / Trae）
-
-在 Cursor 里 `File → Open Folder` 打开 clone 下来的 `projects/work2e-nas`，然后：
-
-- `Cmd/Ctrl + L` 打开对话框
-- 直接提需求，或者 `@Codebase` 让它先扫一遗
-
-**或者更省事**：直接把链接粘进对话框——
+比如在 Claude Code / Cursor 里：
 
 > https://gitee.com/suju/ai-projects/tree/master/projects/work2e-nas
-> 帮我看看这个项目，我想把相册改成支持视频封面。
+> 先读 README.md 和 AGENTS.md，然后告诉我这个项目能干什么、哪些文件不能改，等我说下一步。
 
-### 网页型 Agent（ChatGPT / Claude / Kimi / 豆包）
+网页版（ChatGPT / Claude / Kimi）读不了 Gitee 的话，直接把 `README.md` 和 `AGENTS.md` 内容粘过去，一样用。
 
-这类能直接读网页，把**具体项目目录的链接**粘进去就行：
-
-> https://gitee.com/suju/ai-projects/tree/master/projects/work2e-nas
-> 这是给我用的项目骨架，帮我基于它写一个「自定义通知推送」模块。
-
-⚠️ 它们读 Gitee 可能不稳定。读不到就把 `README.md` 和 `AGENTS.md` 两个文件的内容**直接粘给它**，一样能用。
-
-### 几个能直接抄的提示词
-
-```
-【看一遍再动手】
-这是 <项目链接>。先读 README.md 和 AGENTS.md，用三句话告诉我
-这个项目能干什么、哪些文件不能动，然后等我说下一步。
-
-【在骨架上加功能】
-这是 <项目链接>。我要加 <功能>。先告诉我你打算改哪几个文件、
-为什么，等我确认再写代码。
-
-【不知道选哪个】
-这是 <仓库链接>。我想做 <需求>，帮我看 projects/index.json，
-告诉我哪个项目最适合当起点，以及为什么。
-```
-
-### 为什么开头那句「先读 README.md 和 AGENTS.md」很重要
-
-因为 `AGENTS.md` 里写的就是**哪些能改、哪些不能改、扩展点在哪**。不先读它，AI 容易一头扎进去改到不该动的地方（比如把一个单 worker 的应用改成多进程，直接挂掉）。
-
-### 给人类用户
-
-不想跟 AI 绕，就自己 `git clone` 整个仓库，或只拷贝你需要的那一个项目目录，改个名字就是你的新项目起点。
+不想跟 AI 绕，就自己 `git clone` 下来，改个名字就是新项目的起点。
 
 ---
 
