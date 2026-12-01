@@ -30,20 +30,6 @@ So every project here must be: **fixed structure, locked conventions, clone-and-
 
 ---
 
-## Inclusion criteria
-
-A project qualifies only if it satisfies all of:
-
-| Criterion | Meaning |
-|---|---|
-| **Runnable** | `git clone` then at most three steps per README |
-| **Fixed structure** | Clear conventions for layout, naming, config — not left to AI whim |
-| **Has AGENTS.md** | States what may change, what must not, where the extension points are |
-| **Starts without external deps** | No paid API key or private service required; falls back to mocks / local impl |
-| **Ships sample data** | At least one seed / fixture set — not a blank page |
-
----
-
 ## Layout
 
 ```
