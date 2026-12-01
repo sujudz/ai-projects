@@ -7,13 +7,18 @@
 
 ## The problem this solves
 
-Writing software with AI is cheap. Deciding things over and over is not:
+Typing code is not the expensive part of building software with AI.
 
-1. **Re-deciding every time** — how to layer directories, organize routes, hold state. Fresh decisions every run, different results every run.
-2. **Repeated grunt work** — models, auth, error handling, logging, deploy scripts, env templates. All mandatory, none business-specific, rewritten from scratch each time.
-3. **AI improvises, humans suffer** — ask twice, get two architectures. Unmaintainable.
+**1. Token burn — the groundwork gets rewritten every time**
+Directory layout, route structure, model boundaries, logging and error handling, env templates. None of it is your business logic, yet every new project pays an AI to redo it from scratch. The output looks much the same; the invoice doesn't.
 
-So every project here must be: **fixed structure, locked conventions, clone-and-run**. AI extends the skeleton instead of reinventing it.
+**2. Time sink — even simple projects have a long tail of features**
+A plain to-do app still needs login, permissions, pagination, form validation, error fallbacks. Start from zero and half the effort goes into invisible plumbing — with no guarantee it was built correctly.
+
+**3. Going in circles — most people using AI are not programmers**
+Many users have no engineering background. They can't describe what a feature really involves, so the AI improvises off a vague brief. By the time the result looks wrong, it has already been rewritten seven times.
+
+So every project here is a **complete, working skeleton**: groundwork already done, supporting branches already in place, boundaries already documented. AI extends an existing structure and spends its tokens where you actually care.
 
 ---
 
