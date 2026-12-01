@@ -30,6 +30,14 @@ So every project here must be: **fixed structure, locked conventions, clone-and-
 
 ---
 
+## Projects
+
+| Project | Stack | One-liner | Status |
+|:---|:---|:---|:---|
+| [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3 (CDN, no build) · SQLite | Self-hosted private-cloud NAS: files / photos / media library / SMB / multi-user roles / app center | ✅ included |
+
+---
+
 ## Layout
 
 ```
@@ -45,14 +53,6 @@ ai-projects/
 ```
 
 Each project is **self-contained**: its own dependencies, its own start command, no monorepo coupling. Copy the one you need.
-
----
-
-## Projects
-
-| Project | Stack | One-liner | Status |
-|:---|:---|:---|:---|
-| [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3 (CDN, no build) · SQLite | Self-hosted private-cloud NAS: files / photos / media library / SMB / multi-user roles / app center | ✅ included |
 
 ---
 

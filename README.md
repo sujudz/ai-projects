@@ -30,6 +30,14 @@
 
 ---
 
+## 项目清单
+
+| 项目 | 技术栈 | 一句话说明 | 状态 |
+|:---|:---|:---|:---|
+| [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3（CDN 零构建）· SQLite | 自托管私有云 NAS：文件管理 / 相册 / 影音库 / SMB / 多用户权限 / 应用中心 | ✅ 已收录 |
+
+---
+
 ## 目录结构
 
 ```
@@ -44,16 +52,6 @@ ai-projects/
 ```
 
 每个项目**自成一体**：独立依赖、独立启动方式，不做 monorepo 式的耦合。想用哪个拷哪个。
-
----
-
-## 项目清单
-
-<!-- 新项目按顺序追加到这里，同时更新 projects/index.json -->
-
-| 项目 | 技术栈 | 一句话说明 | 状态 |
-|:---|:---|:---|:---|
-| [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3（CDN 零构建）· SQLite | 自托管私有云 NAS：文件管理 / 相册 / 影音库 / SMB / 多用户权限 / 应用中心 | ✅ 已收录 |
 
 ---
 
