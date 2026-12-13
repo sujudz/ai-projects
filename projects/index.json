@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-13",
   "note": "AI Agent 优先读本文件筛选项目；每新增一个项目请追加一条记录。",
   "projects": [
     {
@@ -59,6 +59,66 @@
         "存储池无冗余（mergerfs，非 RAID）"
       ],
       "added": "2026-11-30"
+    }
+,
+    {
+      "name": "kanban",
+      "title": "微企看板 · 轻量任务看板系统",
+      "summary": "面向 5-50 人小微企业的任务看板：看板 + 任务 + 角色权限 + 到期提醒 + 操作审计。FastAPI + SQLAlchemy 2 单体单进程，前端 Minia（Tailwind）静态页，docker compose 一条命令上线，默认 SQLite。",
+      "type": "git",
+      "source": {
+        "repo": "https://gitee.com/suju/ai-kanban.git",
+        "clone": "git@gitee.com:suju/ai-kanban.git",
+        "branch": "master",
+        "ref": "aadd2fc34ff611ba959b57eb7e4e9afc47b9de71",
+        "app_root": "backend"
+      },
+      "stack": {
+        "backend": ["Python 3.13", "FastAPI", "SQLAlchemy 2", "pydantic-settings", "APScheduler", "PyJWT", "Argon2"],
+        "frontend": ["Minia (Tailwind Admin)", "原生 JS", "gulp build", "静态 dist"],
+        "deploy": ["Docker", "docker compose", "uvicorn"],
+        "system": ["SQLite (WAL)", "PostgreSQL (可选)"]
+      },
+      "requires": {
+        "os": "Linux / macOS",
+        "python": ">=3.11",
+        "docker": true,
+        "external_api_keys": false
+      },
+      "entrypoints": {
+        "asgi": "app.main:app",
+        "dev": "scripts/dev.sh",
+        "health": "/api/health",
+        "docs": "/api/docs",
+        "start_command": "cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+        "container_port": 8000
+      },
+      "tags": ["kanban", "task-management", "rbac", "audit-log", "sme", "self-hosted", "full-product", "fastapi"],
+      "docs": {
+        "readme": "projects/kanban/README.md",
+        "agents": "projects/kanban/AGENTS.md",
+        "upstream": {
+          "product": "docs/产品介绍.md",
+          "ai_install": "docs/安装指南.md"
+        }
+      },
+      "extension_points": [
+        "backend/app/models.py + schemas.py + routers/<domain>.py，再在 main.py include_router",
+        "backend/app/permissions.py 加权限码并授予 ROLE_DEFS，接口用 require_perm 校验",
+        "frontend/src/<page>.html + assets/js/pages/<page>.js，接口统一走 kanban-api.js，改完 npx gulp build",
+        "app/notify.py 按 channel.type 分派即可新增通知渠道（表结构已支持）"
+      ],
+      "hard_constraints": [
+        "容器内固定 8000，改端口改 compose ports 并 up -d 重建",
+        "内网明文 HTTP 必须 COOKIE_SECURE=false",
+        "ALLOWED_HOSTS 必须含访问用 IP/域名，否则 400",
+        "ENV=production 强制安全自检，不满足拒绝启动",
+        "单进程单副本（限流/调度在进程内）",
+        "上传不收 SVG",
+        "给已有表加列必须手写迁移（无 Alembic）",
+        "data/ 是业务数据，禁止删除"
+      ],
+      "added": "2026-12-13"
     }
   ]
 }

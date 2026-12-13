@@ -42,6 +42,7 @@ Or skip the agent entirely: `git clone` it and rename the directory to start a n
 | Project | Stack | One-liner | Status |
 |:---|:---|:---|:---|
 | [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3 (CDN, no build) · SQLite | Self-hosted private-cloud NAS: files / photos / media library / SMB / multi-user roles / app center | ✅ included |
+| [kanban](projects/kanban/README.md) | Python · FastAPI · SQLAlchemy 2 · Minia (Tailwind) · SQLite | Lightweight task board for small businesses: boards / tasks / RBAC / due reminders / audit log, one-command deploy | ✅ included |
 
 ---
 

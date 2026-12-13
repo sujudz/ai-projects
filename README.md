@@ -42,6 +42,7 @@
 | 项目 | 技术栈 | 一句话说明 | 状态 |
 |:---|:---|:---|:---|
 | [work2e-nas](projects/work2e-nas/README.md) | Python · Flask 3 · Vue 3（CDN 零构建）· SQLite | 自托管私有云 NAS：文件管理 / 相册 / 影音库 / SMB / 多用户权限 / 应用中心 | ✅ 已收录 |
+| [kanban](projects/kanban/README.md) | Python · FastAPI · SQLAlchemy 2 · Minia（Tailwind）· SQLite | 小微企业轻量任务看板：看板 / 任务 / 角色权限 / 到期提醒 / 审计日志，一条命令上线 | ✅ 已收录 |
 
 ---
 
